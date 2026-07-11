@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IP Address Page</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; margin-top: 100px; }
+        #ip-display { font-size: 28px; font-weight: bold; color: #333; margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>192.166.166.166</h1>
+    <!-- The IP address will appear inside this div -->
+    <div id="ip-display">Loading your IP address...</div>
+
+    <script>
+        // Fetches the visitor's IP address automatically
+        fetch('https://ipify.org')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('ip-display').innerText = data.ip;
+            })
+            .catch(error => {
+                document.getElementById('ip-display').innerText = "Could not load IP address.";
+                console.error('Error:', error);
+            });
+    </script>
+</body>
+</html>
